@@ -1,0 +1,125 @@
+---
+title: Getting Started with 晓玲 林 Documentation
+description: A step-by-step guide to set up your first documentation project and begin organizing content right away.
+---
+
+## Quickstart Overview
+
+Get up and running with 晓玲 林 Documentation in minutes. You create an account, set up your first space, and add content using familiar Markdown or MDX syntax. This guide walks you through each step with practical examples.
+
+<Callout kind="tip">
+  Use your brand color `#3B82F6` in custom themes for a consistent look across all pages.
+</Callout>
+
+## Step 1: Create Your Account and Initial Setup
+
+Follow these steps to sign up and configure your profile.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit the 晓玲 林 Documentation homepage and click "Sign Up". Enter your email, create a strong password, and verify your account via the confirmation email.
+  </Step>
+  <Step title="Complete Profile" icon="settings">
+    Add your name, organization, and preferred language. Set your default space theme to match your brand color `#3B82F6`.
+  </Step>
+  <Step title="Generate API Key" icon="key">
+    Navigate to Account Settings > API Keys. Create a new key for integrations.
+
+    ```bash
+    curl -X POST https://api.xiaoling-lin-docs.com/v1/auth/keys \
+      -H "Authorization: Bearer YOUR_EMAIL_TOKEN" \
+      -d '{"name": "My First Project"}'
+    ```
+  </Step>
+</Steps>
+
+## Step 2: Create Your First Documentation Space
+
+Spaces organize your projects. Start with a new one for your documentation.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    From the dashboard, select "New Space". Name it "My Project Docs" and choose a starter template like "API Reference".
+  </Step>
+  <Step title="Configure Space" icon="sliders">
+    Edit space settings: Set sidebar navigation, enable search, and upload your logo.
+  </Step>
+  <Step title="Publish Preview" icon="eye">
+    Save changes and preview your space at a custom URL like `docs.xiaoling-lin.com/my-project`.
+  </Step>
+</Steps>
+
+## Basic Navigation and Content Addition
+
+Navigate your space using the sidebar. Add pages via "New Page" and use MDX components for rich content.
+
+<Tabs>
+  <Tab title="Markdown Basics" icon="edit-3">
+    Create simple pages with standard Markdown.
+
+    ```markdown
+    # Welcome Page
+
+    - [Installation](/docs/install)
+    - [API Reference](/docs/api)
+    ```
+
+    Use headings, lists, and links for structure.
+  </Tab>
+  <Tab title="MDX with Components" icon="code">
+    Enhance pages with interactive components.
+
+    ```jsx
+    import { Callout } from '@components/mdx';
+
+    <Callout kind="info">
+      This is interactive content.
+    </Callout>
+    ```
+
+    Supports JSX for advanced layouts.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Fetch space data
+const response = await fetch('https://api.xiaoling-lin-docs.com/v1/spaces/my-project', {
+  headers: { Authorization: `Bearer ${API_KEY}` }
+});
+const space = await response.json();
+```
+```python
+import requests
+
+response = requests.get(
+    'https://api.xiaoling-lin-docs.com/v1/spaces/my-project',
+    headers={'Authorization': f'Bearer {API_KEY}'}
+)
+space = response.json()
+```
+</CodeGroup>
+
+## Next Steps
+
+Explore key features to build your documentation.
+
+<Columns cols={3}>
+  <Card title="Customize Themes" icon="palette" href="/docs/themes">
+    Apply your brand color `#3B82F6` and custom fonts.
+  </Card>
+  <Card title="Collaborate" icon="users" href="/docs/collaboration">
+    Invite team members and manage permissions.
+  </Card>
+  <Card title="Advanced Components" icon="layers" href="/docs/components">
+    Use Steps, Tabs, and Cards for engaging docs.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - **Login fails?** Check your email verification.
+  - **Pages not publishing?** Verify YAML frontmatter has no extra spaces.
+  - **Components not rendering?** Escape `{` and `}` with backticks in prose.
+</Expandable>
+
+Your 晓玲 林 Documentation space is now ready. Add more pages and invite collaborators to grow your project.

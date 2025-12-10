@@ -1,0 +1,129 @@
+---
+title: Core Features of 晓玲 林 Documentation
+description: Explore the essential capabilities for building and maintaining comprehensive project documentation.
+---
+
+## Overview
+
+晓玲 林 Documentation provides powerful tools to create, organize, and maintain your project docs. You get intuitive editing interfaces, robust search options, and seamless version control integration. These features help you build professional documentation sites quickly.
+
+<Columns cols={3}>
+  <Card title="Content Creation" icon="edit-3" href="#content-creation">
+    Write and format docs with Markdown and MDX support.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="#search-navigation">
+    Find content instantly with full-text search and structured menus.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Manage changes with Git workflows and history tracking.
+  </Card>
+</Columns>
+
+## Content Creation and Editing Tools
+
+Create rich documentation pages using Markdown and MDX. You support components like `<Callout>` and `<Steps>` for interactive content.
+
+<Steps>
+  <Step title="Create New Page" icon="file-plus">
+    Navigate to your docs folder and add a new `.mdx` file.
+  </Step>
+  <Step title="Add Frontmatter" icon="settings">
+    Start with YAML frontmatter for metadata.
+
+````yaml
+---
+title: My Page
+description: Page summary.
+---
+````
+
+  </Step>
+  <Step title="Insert Components" icon="code">
+    Use JSX components for enhanced layouts.
+
+    <CodeGroup tabs="MDX,Markdown">
+```mdx
+<Callout kind="info">
+  This is a callout.
+</Callout>
+```
+```markdown
+> **Info:** This is a blockquote.
+```
+    </CodeGroup>
+  </Step>
+  <Step title="Preview Changes" icon="eye">
+    Render live previews to check formatting.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Visual Editor" icon="monitor">
+    Use the built-in WYSIWYG editor for non-coders. Drag-and-drop components and format text visually.
+  </Tab>
+  <Tab title="Code Editor" icon="code">
+    Edit raw MDX with syntax highlighting and auto-complete for components like `<Card>` and `{tabs={["a","b"]}}`.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Always escape special characters like `{variable}` or `<100ms` with backticks in prose to avoid parsing errors.
+</Callout>
+
+## Search and Navigation Functionalities
+
+You access content through a global search bar and hierarchical sidebar navigation. Search indexes all pages, including code blocks and headings.
+
+| Feature          | Description                              | Benefit                          |
+|------------------|------------------------------------------|----------------------------------|
+| Full-Text Search | Matches keywords across titles and body | Finds exact matches instantly   |
+| Breadcrumb Nav   | Shows current path in sidebar            | Easy backtracking               |
+| Auto-Generated TOC| Table of contents per page               | Quick jumps to sections         |
+
+```mermaid
+graph TD
+    A[Home] --> B[Features]
+    B --> C[Search]
+    B --> D[Navigation]
+    C --> E[Results Page]
+    D --> F[Sidebar Menu]
+```
+
+## Version Control for Documentation
+
+Integrate with Git for tracking changes. You commit docs like code, enabling branches, pull requests, and rollbacks.
+
+<Expandable title="Git Workflow" default-open="true">
+  Follow these steps to manage versions:
+
+  <Steps>
+    <Step title="Initialize Repo" icon="git-branch">
+      <CodeGroup tabs="bash,git">
+```bash
+git init
+git add .
+git commit -m "Initial docs"
+```
+```git
+git init
+git add docs/
+git commit -m "Initial docs"
+```
+      </CodeGroup>
+    </Step>
+    <Step title="Create Branch">
+      ```bash
+      git checkout -b feature/new-guide
+      ```
+    </Step>
+    <Step title="Push and PR">
+      Push to remote and open a pull request for review.
+    </Step>
+  </Steps>
+</Expandable>
+
+<Callout kind="success">
+  Use semantic commit messages like `feat: add search docs` for clear changelogs.
+</Callout>
+
+These core features make 晓玲 林 Documentation your go-to platform for scalable docs. Start building today.

@@ -1,0 +1,121 @@
+---
+title: Welcome to 晓玲 林 Documentation
+description: An overview of the 晓玲 林 Documentation platform, designed as a default space for organizing and managing project documentation efficiently.
+---
+
+## Platform Overview
+
+You now have access to 晓玲 林 Documentation, your dedicated space for organizing all project-related documents. This platform serves as the default hub where you create, edit, and manage documentation with ease. Built for teams and solo developers alike, it supports Markdown and MDX formats, enabling rich, interactive pages powered by components like tabs, steps, and cards.
+
+Whether you document APIs, user guides, or internal wikis, 晓玲 林 Documentation streamlines the process. Start by exploring the sidebar navigation, which groups pages into sections. You can nest pages hierarchically for better organization.
+
+## Key Benefits
+
+晓玲 林 Documentation offers several advantages that make it ideal for project management:
+
+<Columns cols={3}>
+  <Card title="Centralized Organization" icon="folder" href="#">
+    Keep all your docs in one searchable space. Use folders and tags to structure content intuitively.
+  </Card>
+  <Card title="Rich Editing" icon="edit-3" href="#">
+    Write in MDX with live previews. Embed components for interactive tutorials and examples.
+  </Card>
+  <Card title="Collaboration Ready" icon="users" href="#">
+    Share pages with teams. Track changes and add comments directly in the editor.
+  </Card>
+</Columns>
+
+These features save you time and reduce context-switching between tools.
+
+<Callout kind="tip">
+  Customize your space with the brand color `#3B82F6` for headers and accents to match your project identity.
+</Callout>
+
+## Getting Familiar with the Interface
+
+Follow these steps to create your first documentation page.
+
+<Steps>
+  <Step title="Access the Editor" icon="edit">
+    Click **New Page** in the top-right corner. Choose a title like "API Reference".
+  </Step>
+  <Step title="Write Content" icon="file-text">
+    Use Markdown syntax. Add frontmatter for metadata:
+    
+````mdx
+```yaml
+---
+title: My API Page
+description: Details for endpoints
+---
+```
+````
+
+  </Step>
+  <Step title="Preview and Publish" icon="eye">
+    Toggle the preview pane. Click **Publish** to make it live.
+  </Step>
+</Steps>
+
+Explore platform-specific setups next.
+
+<Tabs>
+  <Tab title="Web Browser" icon="globe">
+    Access via any modern browser. No installation required.
+    
+    ```bash
+    # Bookmark your space
+    https://docs.xiaoling-lin.com
+    ```
+  </Tab>
+  <Tab title="VS Code Integration" icon="code">
+    Install the extension for seamless editing.
+    
+    <CodeGroup tabs="npm,settings">
+    ```bash
+    npm install -g @xiaoling-lin/docs-cli
+    ```
+    ```json
+    {
+      "docs.space": "xiaoling-lin"
+    }
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Git Sync" icon="git-branch">
+    Connect to GitHub for version control.
+    
+    ```bash
+    git remote add docs https://github.com/user/project-docs
+    git push docs main
+    ```
+  </Tab>
+</Tabs>
+
+## Advanced Navigation
+
+<ExpandableGroup>
+  <Expandable title="Sidebar Customization" default-open="false">
+    Drag pages to reorder. Right-click for options like duplicate or archive.
+    
+    | Action       | Shortcut     |
+    |--------------|--------------|
+    | New Page     | `Cmd/Ctrl + N` |
+    | Search Docs  | `Cmd/Ctrl + K` |
+    | Toggle Preview | `Cmd/Ctrl + P` |
+  </Expandable>
+  <Expandable title="Search and Filters">
+    Use the global search bar to find content. Filter by tags or last edited.
+  </Expandable>
+</ExpandableGroup>
+
+```mermaid
+graph TD
+    A[Home] --> B[Docs Sidebar]
+    B --> C[Editor]
+    C --> D[Preview]
+    D --> E[Publish]
+    E --> F[Share]
+```
+
+With these tools, you efficiently manage project documentation. Dive in and build your knowledge base today.

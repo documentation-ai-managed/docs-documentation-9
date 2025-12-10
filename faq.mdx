@@ -1,0 +1,114 @@
+---
+title: Frequently Asked Questions
+description: Common queries and solutions to help you make the most of the 晓玲 林 Documentation platform.
+---
+
+## Troubleshooting Common Issues
+
+Encounter problems with 晓玲 林 Documentation? Start here to resolve frequent issues quickly.
+
+<Callout kind="tip">
+  Always check your browser console for JavaScript errors first. Clear cache with Ctrl+Shift+R (`<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>`).
+</Callout>
+
+### Pages Not Loading or Parsing Errors
+
+If MDX pages fail to render, verify syntax. Common causes include unescaped special characters like `{` or `<` in prose.
+
+<Steps>
+  <Step title="Check Frontmatter">
+    Ensure no blank lines inside YAML frontmatter:
+
+````yaml
+---
+title: "Your Page"
+description: "Brief summary"
+---
+````
+
+  </Step>
+  <Step title="Escape Characters">
+    Wrap special characters in backticks: `{variable}`, `<Component>`.
+  </Step>
+  <Step title="Validate JSX">
+    Use double quotes for attributes: `title="Text"`.
+  </Step>
+</Steps>
+
+### Editing Permissions Denied
+
+<ExpandableGroup>
+  <Expandable title="Why can't I edit pages?" default-open="true">
+    You need editor role assigned by workspace admins. Contact your team lead to request access.
+  </Expandable>
+  <Expandable title="How to request access?">
+    Use the `/request-access` slash command in the chat interface or email support@xiaolinglin-docs.com.
+  </Expandable>
+</ExpandableGroup>
+
+## Best Practices for Documentation Management
+
+Follow these guidelines to keep your 晓玲 林 Documentation organized and user-friendly.
+
+<Tabs>
+  <Tab title="Organization" icon="folder">
+    Use hierarchical folders matching your navigation structure. Limit pages to 2000 words for better performance.
+  </Tab>
+  <Tab title="Component Usage" icon="components">
+    Incorporate 5-8 components per page: `<Columns>`, `<Steps>`, `<Tabs>`. Avoid H1 headings—use frontmatter for titles.
+  </Tab>
+  <Tab title="Version Control" icon="git-branch">
+    Commit changes frequently with descriptive messages like "Fix: Escape `{API_KEY}` in auth guide".
+  </Tab>
+</Tabs>
+
+<Columns cols={2}>
+  <Card title="Naming Conventions" icon="tag" href="#">
+    Use kebab-case for filenames: `getting-started.mdx`.
+  </Card>
+  <Card title="Search Optimization" icon="search" href="#">
+    Add keywords to frontmatter descriptions for better discoverability.
+  </Card>
+</Columns>
+
+## Integrating with Other Tools
+
+Connect 晓玲 林 Documentation seamlessly with your workflow.
+
+### GitHub Sync
+
+Sync repositories for version-controlled editing.
+
+<CodeGroup tabs="CLI,API">
+  ```bash
+  # Install CLI
+  npm install -g xiaolinglin-docs-cli
+
+  # Sync repo
+  xldocs sync --repo owner/repo --branch main --token {GITHUB_TOKEN}
+  ```
+  ```javascript
+  // API integration
+  const response = await fetch('https://api.xiaolinglin-docs.com/v1/repos/sync', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer {XL_TOKEN}` },
+    body: JSON.stringify({ repo: 'owner/repo', branch: 'main' })
+  });
+  ```
+</CodeGroup>
+
+### VS Code Extension
+
+Install the official extension for live previews.
+
+| Feature | Description | Supported |
+|---------|-------------|-----------|
+| Live MDX Preview | Real-time rendering | Yes |
+| Component Autocomplete | IntelliSense for `<Callout>`, etc. | Yes |
+| Error Checking | Syntax validation | Yes |
+
+<Callout kind="info">
+  Report integration issues via the feedback form at `/feedback`. Include your tool version and error logs.
+</Callout>
+
+For more resources, explore [advanced guides](/advanced) or contact support. These solutions cover 90% of user queries.

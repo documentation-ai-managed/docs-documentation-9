@@ -1,0 +1,144 @@
+---
+title: Configuring Your Documentation Space
+description: Learn how to customize and manage your documentation structure, including branding and organization options.
+---
+
+## Overview
+
+Customize your 晓玲 林 Documentation space to match your brand and workflow. Set brand colors like `#3B82F6` for a professional look, organize pages into logical sections, and control user access with role-based permissions. Follow these guides to tailor everything to your project needs.
+
+<Columns cols={3}>
+  <Card title="Brand Colors" icon="palette" href="#brand-colors">
+    Apply custom themes and colors.
+  </Card>
+  <Card title="Page Organization" icon="layout" href="#page-organization">
+    Structure your docs efficiently.
+  </Card>
+  <Card title="User Permissions" icon="users" href="#user-permissions">
+    Manage team access securely.
+  </Card>
+</Columns>
+
+## Setting Brand Colors and Themes
+
+Define your brand color in the configuration file to update buttons, links, and accents across your docs.
+
+<Steps>
+  <Step title="Edit Config File" icon="edit-3">
+    Open `docs.config.json` in your project root.
+  </Step>
+  <Step title="Set Brand Color" icon="palette">
+    Add or update the `brandColor` property.
+
+    ```json
+    {
+      "brandColor": "#3B82F6"
+    }
+    ```
+  </Step>
+  <Step title="Apply Theme" icon="refresh-cw">
+    Restart your dev server: `npm run dev`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use HEX codes like `#3B82F6` for precise branding. Test colors in light and dark modes.
+</Callout>
+
+<Expandable title="Advanced Theme Options">
+  Customize fonts and spacing:
+
+  ```json
+  {
+    "theme": {
+      "brandColor": "#3B82F6",
+      "fontFamily": "Inter, sans-serif",
+      "spacing": "compact"
+    }
+  }
+  ```
+</Expandable>
+
+## Organizing Pages and Sections
+
+Structure your documentation with sidebars for easy navigation. Choose UI-based or file-based organization.
+
+<Tabs>
+  <Tab title="UI Sidebar Editor" icon="settings">
+    Use the dashboard to drag-and-drop pages.
+
+    <Steps>
+      <Step title="Access Sidebar">
+        Go to Dashboard > Navigation.
+      </Step>
+      <Step title="Add Section">
+        Click `+ Section` and name it "API Reference".
+      </Step>
+      <Step title="Reorder Pages">
+        Drag pages into sections.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="File-Based Structure" icon="folder">
+    Mirror your file tree in `pages/` directory.
+
+    ```bash
+    pages/
+    ├── introduction.mdx
+    ├── api/
+    │   └── endpoints.mdx
+    └── guides/
+        └── quickstart.mdx
+    ```
+  </Tab>
+</Tabs>
+
+## Managing User Access and Permissions
+
+Control who views, edits, or admins your docs with granular roles.
+
+| Role       | View | Edit | Admin | Invite Users |
+|------------|------|------|-------|--------------|
+| Viewer     | ✅   | ❌   | ❌    | ❌           |
+| Editor     | ✅   | ✅   | ❌    | ❌           |
+| Admin      | ✅   | ✅   | ✅    | ✅           |
+
+<CodeGroup tabs="CLI,API">
+  ```bash
+  # Add user as editor
+  docs user:add editor@example.com --role editor
+  ```
+  ```javascript
+  // API call
+  await fetch('/api/users', {
+    method: 'POST',
+    body: JSON.stringify({
+      email: 'editor@example.com',
+      role: 'editor'
+    })
+  });
+  ```
+</CodeGroup>
+
+<Callout kind="alert">
+  Admins inherit all permissions. Review access before inviting teams.
+</Callout>
+
+<ExpandableGroup>
+  <Expandable title="Custom Roles" default-open="false">
+    Define roles in config:
+
+    ```json
+    {
+      "roles": {
+        "contributor": ["view", "edit"]
+      }
+    }
+    ```
+  </Expandable>
+  <Expandable title="Audit Logs">
+    Track changes via Dashboard > Activity.
+  </Expandable>
+</ExpandableGroup>
+
+These configurations ensure your 晓玲 林 Documentation space stays organized, branded, and secure. Start with brand colors for immediate impact, then refine structure and permissions as your project grows.
